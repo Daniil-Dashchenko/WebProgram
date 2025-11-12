@@ -1,46 +1,201 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Неоновый курсор</title>
-  <style>
-    html, body, #app {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      background: black;
-      overflow: hidden;
-      cursor: none; /* скрываем стандартный курсор */
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technology and programming</title>
+    <link rel="stylesheet" href="css/style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css" />
+    <style>
+      .cont {
+        display: flex; /* Располагаем карточки в ряд */
+        gap: 20px;     /* Расстояние между карточками (по желанию) */
+      }
+      
+      .book {
+        position: relative;
+        border-radius: 10px;
+        width: 220px;
+        height: 300px;
+        background-color: #1f0101;
+        -webkit-box-shadow: 1px 1px 12px #000;
+        box-shadow: 1px 1px 12px #000;
+        -webkit-transform: preserve-3d;
+        -ms-transform: preserve-3d;
+        transform: preserve-3d;
+        -webkit-perspective: 2000px;
+        perspective: 2000px;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        color: #000;
+      }
 
-    #app canvas {
-      display: block;
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 10;
-    }
-  </style>
+      .cover {
+        top: 0;
+        position: absolute;
+        background-color: #1f0101;
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        cursor: pointer;
+        -webkit-transition: all 0.5s;
+        transition: all 0.5s;
+        -webkit-transform-origin: 0;
+        -ms-transform-origin: 0;
+        transform-origin: 0;
+        -webkit-box-shadow: 1px 1px 12px #000;
+        box-shadow: 1px 1px 12px #000;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+      }
+
+      .book:hover .cover {
+        -webkit-transition: all 0.5s;
+        transition: all 0.5s;
+        -webkit-transform: rotatey(-80deg);
+        -ms-transform: rotatey(-80deg);
+        transform: rotatey(-80deg);
+      }
+
+      p {
+        font-size: 20px;
+        font-weight: bolder;
+      }
+
+      .header {
+        position: relative;
+        padding: 20px;
+        min-height: 50px;
+      }
+
+      .left-text {
+        float: left;
+        font-size: 30px;
+        color: white;
+        margin-left: 105px;
+      }
+
+      .center-text {
+        position: absolute;
+        top: 45%;
+        left: 58.78%;
+        transform: translate(-50%, -50%);
+        font-size: 30px;
+        color: white;
+        text-align: center;
+      }
+
+    </style>
 </head>
 <body>
-  <div id="app"></div>
-  <script type="module">
-    import { neonCursor } from 'https://unpkg.com/threejs-toys@0.0.2/build/threejs-toys.module.cdn.min.js'
+  <div class="container">
+    <header>
+        <h1 id = "top">Solve Problems</h1>
+    </header>
+    <div class="main-content">
+        <main>
+          <div class="header">
+            <div class="left-text">Select language</div>
+            <div class="center-text">Select difficulty level</div>
+          </div>
+          <div class="cont">
+            <div class="book">
+              <p>JavaScript</p>
+              <div class="cover">
+              </div>
+            </div>
+            <div class="book">
+              <p>Python</p>
+              <div class="cover">
+              </div>
+            </div>
+            <div class="book" style="margin-left: 207px;">
+              <p>Newbie</p>
+              <div class="cover">
+              </div>
+            </div>
+            <div class="book">
+              <p>Beginner</p>
+              <div class="cover">
+              </div>
+            </div>
+          </div>
+          <div id="JS" style="opacity: 0;">
+            <h1>Good luck</h1>
+            <h2 style="color: white;">Напишите функцию filterArray(arr, threshold), которая принимает массив чисел arr и число threshold. Функция должна вернуть новый массив, включающий только те числа из arr, которые больше threshold.</h2>
+            <textarea id="code">
+function filterArray(arr,threshold){
+  return arr;
+}
+            </textarea>
+            <button onclick="runCode()">Запустить</button>
+            <h3>Результат:</h3>
+            <pre id="output"></pre>
+          </div>
+        </main>
+        <aside class="sidebar">
+            <h2>Menu</h2>
+            <ul>
+                <li>
+                    <a href="/index.html">Home</a>
+                </li>
+                <li>
+                    <a href="languages/languages.html">Programming languages</a>
+                </li>
+                <li>
+                    <a href="#tools">Technologies</a>
+                </li>
+                <li>
+                    <a href="/Practing.html">Practing</a>
+                </li>
+                <li>
+                    <a href="#contacts">Контакты</a>
+                </li>
+            </ul>
+        </aside>
+    </div>
+    <footer>
+      <h3>&copy; 2025 My site</h3>
+    </footer>
+  </div>
+  <script src = "/js/practing.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+  <script>
+    var editor = CodeMirror.fromTextArea(document.getElementById("code"), {
+      mode: "javascript",
+      lineNumbers: true
+    });
 
-    neonCursor({
-      el: document.getElementById('app'),
-      shaderPoints: 16,
-      curvePoints: 100,
-      curveLerp: 0.5,
-      radius1: 5,
-      radius2: 40,
-      velocityTreshold: 5,
-      sleepRadiusX: 150,
-      sleepRadiusY: 150,
-      sleepTimeCoefX: 0.0025,
-      sleepTimeCoefY: 0.0025
-    })
-  </script>
+    function runCode() {
+      const code = editor.getValue();
+      try {
+        const originalLog = console.log;
+        let output = '';
+        console.log = function(msg) {
+          output += msg;
+        };
+        eval(code);
+        console.log = originalLog;
+        document.getElementById("output").textContent = output;
+      } catch (e) {
+        document.getElementById("output").textContent = 'Ошибка: ' + e.message;
+      }
+    }
+</script>
 </body>
 </html>
