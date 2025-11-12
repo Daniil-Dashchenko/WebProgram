@@ -63,6 +63,7 @@ return 0;
             </textarea>
 
 <div id="output"></div>
+<pre id="output"></pre>
 <button id="run">Run</button>
         </aside>
     </div>
@@ -71,5 +72,16 @@ return 0;
     </footer>
     </div>
 <script src = "/js/script.js"></script>
+<script src = "/c-runner/server.js"></script>
+<script>
+document.getElementById("run").onclick = async () => {
+      const code = document.getElementById("code").value;
+      const res = await fetch("/run-c", {
+        method: "POST",
+        body: code
+      });
+      document.getElementById("output").textContent = await res.text();
+    };
+</script>
 </body>
 </html>
